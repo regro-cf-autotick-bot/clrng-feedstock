@@ -1,27 +1,59 @@
-About clrng
-===========
+About clrng-feedstock
+=====================
+
+Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/clrng-feedstock/blob/main/LICENSE.txt)
 
 Home: https://github.com/clMathLibraries/clRNG
 
 Package license: BSD 3-Clause
 
-Feedstock license: BSD 3-Clause
-
 Summary: A library for uniform random number generation in OpenCL
-
-
 
 Current build status
 ====================
 
-Linux: [![Circle CI](https://circleci.com/gh/conda-forge/clrng-feedstock.svg?style=shield)](https://circleci.com/gh/conda-forge/clrng-feedstock)
-OSX: [![TravisCI](https://travis-ci.org/conda-forge/clrng-feedstock.svg?branch=master)](https://travis-ci.org/conda-forge/clrng-feedstock)
-Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/conda-forge/clrng-feedstock?svg=True)](https://ci.appveyor.com/project/conda-forge/clrng-feedstock/branch/master)
+
+<table><tr>
+    <td>GitHub Actions</td>
+    <td>
+      <a href="https://github.com/conda-forge/clrng-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/conda-forge/clrng-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
+      </a>
+    </td>
+  </tr>
+    
+  <tr>
+    <td>Azure</td>
+    <td>
+      <details>
+        <summary>
+          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=3815&branchName=main">
+            <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/clrng-feedstock?branchName=main">
+          </a>
+        </summary>
+        <table>
+          <thead><tr><th>Variant</th><th>Status</th></tr></thead>
+          <tbody><tr>
+              <td>osx_64</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=3815&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/clrng-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </td>
+  </tr>
+</table>
 
 Current release info
 ====================
-Version: [![Anaconda-Server Badge](https://anaconda.org/conda-forge/clrng/badges/version.svg)](https://anaconda.org/conda-forge/clrng)
-Downloads: [![Anaconda-Server Badge](https://anaconda.org/conda-forge/clrng/badges/downloads.svg)](https://anaconda.org/conda-forge/clrng)
+
+| Name | Downloads | Version | Platforms |
+| --- | --- | --- | --- |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-clrng-green.svg)](https://anaconda.org/conda-forge/clrng) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/clrng.svg)](https://anaconda.org/conda-forge/clrng) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/clrng.svg)](https://anaconda.org/conda-forge/clrng) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/clrng.svg)](https://anaconda.org/conda-forge/clrng) |
 
 Installing clrng
 ================
@@ -30,23 +62,96 @@ Installing `clrng` from the `conda-forge` channel can be achieved by adding `con
 
 ```
 conda config --add channels conda-forge
+conda config --set channel_priority strict
 ```
 
-Once the `conda-forge` channel has been enabled, `clrng` can be installed with:
+How to use
+----------
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda install clrng
 ```
 
-It is possible to list all of the versions of `clrng` available on your platform with:
+</details>
+
+<details>
+<summary>With mamba</summary>
+
+```
+mamba install clrng
+```
+
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+# for adding to your local project
+pixi add clrng
+# for installing globally
+pixi global install clrng
+```
+
+</details>
+
+Search package versions
+-----------------------
+
+It is possible to list all of the versions of `clrng` available on your platform:
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda search clrng --channel conda-forge
 ```
 
+</details>
+
+<details>
+<summary>With mamba</summary>
+
+```
+mamba search clrng --channel conda-forge
+```
+
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+pixi search clrng --channel conda-forge
+```
+
+</details>
+
+<details>
+<summary>With mamba repoquery, which may provide more information</summary>
+
+```
+# Search all versions available on your platform:
+mamba repoquery search clrng --channel conda-forge
+
+# List packages depending on `clrng`:
+mamba repoquery whoneeds clrng --channel conda-forge
+
+# List dependencies of `clrng`:
+mamba repoquery depends clrng --channel conda-forge
+```
+
+</details>
+
 
 About conda-forge
 =================
+
+[![Powered by
+NumFOCUS](https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E1523D&colorB=007D8A)](https://numfocus.org)
 
 conda-forge is a community-led conda channel of installable packages.
 In order to provide high-quality builds, the process has been automated into the
@@ -56,16 +161,19 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[CircleCI](https://circleci.com/), [AppVeyor](http://www.appveyor.com/)
-and [TravisCI](https://travis-ci.org/) it is possible to build and upload installable
-packages to the [conda-forge](https://anaconda.org/conda-forge)
-[Anaconda-Cloud](http://docs.anaconda.org/) channel for Linux, Windows and OSX respectively.
+[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
+[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
+[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+it is possible to build and upload installable packages to the
+[conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
+channel for Linux, Windows and OSX respectively.
 
-To manage the continuous integration and simplify feedstock maintenance
-[conda-smithy](http://github.com/conda-forge/conda-smithy) has been developed.
+To manage the continuous integration and simplify feedstock maintenance,
+[conda-smithy](https://github.com/conda-forge/conda-smithy) has been developed.
 Using the ``conda-forge.yml`` within this repository, it is possible to re-render all of
 this feedstock's supporting files (e.g. the CI configuration files) with ``conda smithy rerender``.
 
+For more information, please check the [conda-forge documentation](https://conda-forge.org/docs/).
 
 Terminology
 ===========
@@ -92,12 +200,18 @@ merged, the recipe will be re-built and uploaded automatically to the
 everybody to install and use from the `conda-forge` channel.
 Note that all branches in the conda-forge/clrng-feedstock are
 immediately built and any created packages are uploaded, so PRs should be based
-on branches in forks and branches in the main repository should only be used to
+on branches in forks, and branches in the main repository should only be used to
 build distinct package versions.
 
 In order to produce a uniquely identifiable distribution:
  * If the version of a package **is not** being increased, please add or increase
-   the [``build/number``](http://conda.pydata.org/docs/building/meta-yaml.html#build-number-and-string).
+   the [``build/number``](https://docs.conda.io/projects/conda-build/en/latest/resources/define-metadata.html#build-number-and-string).
  * If the version of a package **is** being increased, please remember to return
-   the [``build/number``](http://conda.pydata.org/docs/building/meta-yaml.html#build-number-and-string)
+   the [``build/number``](https://docs.conda.io/projects/conda-build/en/latest/resources/define-metadata.html#build-number-and-string)
    back to 0.
+
+Feedstock Maintainers
+=====================
+
+* [@jakirkham](https://github.com/jakirkham/)
+
